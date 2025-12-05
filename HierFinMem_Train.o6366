@@ -1,0 +1,76 @@
+Traceback (most recent call last):
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/connection.py", line 198, in _new_conn
+    sock = connection.create_connection(
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+OSError: [Errno 101] Network is unreachable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/connection.py", line 753, in connect
+    self.sock = sock = self._new_conn()
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/connection.py", line 213, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPSConnection object at 0x14935a6a4a90>: Failed to establish a new connection: [Errno 101] Network is unreachable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/requests/adapters.py", line 644, in send
+    resp = conn.urlopen(
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/urllib3/util/retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.binance.com', port=443): Max retries exceeded with url: /sapi/v1/capital/config/getall?timestamp=1764872479788&recvWindow=10000&signature=5948f816bf0f48b8ebb1b87da59daa6a356610bba18ec589e98d302d10214526 (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14935a6a4a90>: Failed to establish a new connection: [Errno 101] Network is unreachable'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/ccxt/base/exchange.py", line 583, in fetch
+    response = self.session.request(
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/requests/adapters.py", line 677, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.binance.com', port=443): Max retries exceeded with url: /sapi/v1/capital/config/getall?timestamp=1764872479788&recvWindow=10000&signature=5948f816bf0f48b8ebb1b87da59daa6a356610bba18ec589e98d302d10214526 (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14935a6a4a90>: Failed to establish a new connection: [Errno 101] Network is unreachable'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/krish.107840/HierFinMem/main.py", line 164, in <module>
+    main(args.mode, args.config)
+  File "/home/krish.107840/HierFinMem/main.py", line 42, in main
+    price_df = binance.fetch_ohlcv(
+  File "/home/krish.107840/HierFinMem/data_ingestion/binance_client.py", line 23, in fetch_ohlcv
+    ohlcv = self.exchange.fetch_ohlcv(symbol, timeframe, since=since_ms, limit=limit)
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/ccxt/binance.py", line 4567, in fetch_ohlcv
+    self.load_markets()
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/ccxt/base/exchange.py", line 1714, in load_markets
+    currencies = self.fetch_currencies()
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/ccxt/binance.py", line 2866, in fetch_currencies
+    promises = [self.sapiGetCapitalConfigGetall(params)]
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/ccxt/base/types.py", line 35, in unbound_method
+    return _self.request(self.path, self.api, self.method, params, config=self.config)
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/ccxt/binance.py", line 11568, in request
+    response = self.fetch2(path, api, method, params, headers, body, config)
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/ccxt/base/exchange.py", line 4986, in fetch2
+    raise e
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/ccxt/base/exchange.py", line 4976, in fetch2
+    return self.fetch(request['url'], request['method'], request['headers'], request['body'])
+  File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/ccxt/base/exchange.py", line 638, in fetch
+    raise NetworkError(details) from e
+ccxt.base.errors.NetworkError: binance GET https://api.binance.com/sapi/v1/capital/config/getall?timestamp=1764872479788&recvWindow=10000&signature=5948f816bf0f48b8ebb1b87da59daa6a356610bba18ec589e98d302d10214526

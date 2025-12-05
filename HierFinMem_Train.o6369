@@ -1,0 +1,23 @@
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14af9b190f40>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 10976321-0cb2-437b-aba0-8fdca8b63bd9)')' thrown while requesting HEAD https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14af9b191360>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: df686039-7bfd-41e1-aad3-75b303c12269)')' thrown while requesting HEAD https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14af9b1916c0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 9cef7b31-31ee-4bcd-811d-f1f3f1d43ea4)')' thrown while requesting HEAD https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14af9b191a20>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 874f0365-710a-4ac8-905c-d14376bf1ff1)')' thrown while requesting HEAD https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14af9b191d80>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: baa6605b-5a11-4acf-b5b8-fa9ca9826c6d)')' thrown while requesting HEAD https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14af9b1920e0>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 5d7a2e2b-c48a-4cf3-9d1f-5b9538faa74f)')' thrown while requesting HEAD https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest/resolve/main/config.json
+Some weights of the model checkpoint at cardiffnlp/twitter-roberta-base-sentiment-latest were not used when initializing RobertaForSequenceClassification: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+- This IS expected if you are initializing RobertaForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing RobertaForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Device set to use cpu
+Traceback (most recent call last):
+  File "/home/krish.107840/HierFinMem/main.py", line 182, in <module>
+    main(args.mode, args.config)
+  File "/home/krish.107840/HierFinMem/main.py", line 144, in main
+    model = HierFinMem(config)
+  File "/home/krish.107840/HierFinMem/training/trainer.py", line 18, in __init__
+    self.onchain_agent = OnChainAgent(config['onchain_dim'])
+KeyError: 'onchain_dim'

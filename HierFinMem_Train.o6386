@@ -1,0 +1,334 @@
+Device set to use cpu
+/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+You are using a CUDA device ('NVIDIA H100 80GB HBM3') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/8
+Device set to use cpu
+Device set to use cpu
+Device set to use cpu
+Device set to use cpu
+Device set to use cpu
+Device set to use cpu
+Device set to use cpu
+/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+Initializing distributed: GLOBAL_RANK: 6, MEMBER: 7/8
+Initializing distributed: GLOBAL_RANK: 3, MEMBER: 4/8
+Initializing distributed: GLOBAL_RANK: 2, MEMBER: 3/8
+Initializing distributed: GLOBAL_RANK: 1, MEMBER: 2/8
+Initializing distributed: GLOBAL_RANK: 4, MEMBER: 5/8
+Initializing distributed: GLOBAL_RANK: 7, MEMBER: 8/8
+Initializing distributed: GLOBAL_RANK: 5, MEMBER: 6/8
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 8 processes
+----------------------------------------------------------------------------------------------------
+
+wandb: WARNING The anonymous setting has no effect and will be removed in a future version.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/krish.107840/HierFinMem/main.py", line 182, in <module>
+[rank0]:     main(args.mode, args.config)
+[rank0]:   File "/home/krish.107840/HierFinMem/main.py", line 146, in main
+[rank0]:     trainer.fit(model, dm)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 584, in fit
+[rank0]:     call._call_and_handle_interrupt(
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 48, in _call_and_handle_interrupt
+[rank0]:     return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 105, in launch
+[rank0]:     return function(*args, **kwargs)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 630, in _fit_impl
+[rank0]:     self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 1039, in _run
+[rank0]:     call._call_setup_hook(self)  # allow user to set up LightningModule in accelerator environment
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 102, in _call_setup_hook
+[rank0]:     if hasattr(logger, "experiment"):
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/lightning_fabric/loggers/logger.py", line 118, in experiment
+[rank0]:     return fn(self)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/pytorch_lightning/loggers/wandb.py", line 410, in experiment
+[rank0]:     self._experiment = wandb.init(**self._wandb_init)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/wandb/sdk/wandb_init.py", line 1594, in init
+[rank0]:     get_sentry().reraise(e)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/wandb/analytics/sentry.py", line 190, in reraise
+[rank0]:     raise exc.with_traceback(tb)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/wandb/sdk/wandb_init.py", line 1515, in init
+[rank0]:     wi.maybe_login(init_settings)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/wandb/sdk/wandb_init.py", line 192, in maybe_login
+[rank0]:     wandb_login._login(
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/wandb/sdk/wandb_login.py", line 365, in _login
+[rank0]:     key, key_status = wlogin.prompt_api_key(referrer=referrer)
+[rank0]:   File "/home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/wandb/sdk/wandb_login.py", line 272, in prompt_api_key
+[rank0]:     raise UsageError(message) from None
+[rank0]: wandb.errors.errors.UsageError: No API key configured. Use `wandb login` to log in.
+[rank6]:[E1205 13:01:37.203278746 ProcessGroupNCCL.cpp:683] [Rank 6] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800078 milliseconds before timing out.
+[rank4]:[E1205 13:01:37.204929152 ProcessGroupNCCL.cpp:683] [Rank 4] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800083 milliseconds before timing out.
+[rank7]:[E1205 13:01:37.203272828 ProcessGroupNCCL.cpp:683] [Rank 7] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800072 milliseconds before timing out.
+[rank5]:[E1205 13:01:37.208113198 ProcessGroupNCCL.cpp:683] [Rank 5] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800086 milliseconds before timing out.
+[rank1]:[E1205 13:01:37.208148115 ProcessGroupNCCL.cpp:683] [Rank 1] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800086 milliseconds before timing out.
+[rank3]:[E1205 13:01:37.210264301 ProcessGroupNCCL.cpp:683] [Rank 3] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800088 milliseconds before timing out.
+[rank2]:[E1205 13:01:37.210353900 ProcessGroupNCCL.cpp:683] [Rank 2] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800088 milliseconds before timing out.
+[rank2]:[E1205 13:01:37.386874724 ProcessGroupNCCL.cpp:2241] [PG ID 0 PG GUID 0(default_pg) Rank 2]  failure detected by watchdog at work sequence id: 3 PG status: last enqueued work: 3, last completed work: 2
+[rank7]:[E1205 13:01:37.386880235 ProcessGroupNCCL.cpp:2241] [PG ID 0 PG GUID 0(default_pg) Rank 7]  failure detected by watchdog at work sequence id: 3 PG status: last enqueued work: 3, last completed work: 2
+[rank6]:[E1205 13:01:37.386881898 ProcessGroupNCCL.cpp:2241] [PG ID 0 PG GUID 0(default_pg) Rank 6]  failure detected by watchdog at work sequence id: 3 PG status: last enqueued work: 3, last completed work: 2
+[rank5]:[E1205 13:01:37.386886128 ProcessGroupNCCL.cpp:2241] [PG ID 0 PG GUID 0(default_pg) Rank 5]  failure detected by watchdog at work sequence id: 3 PG status: last enqueued work: 3, last completed work: 2
+[rank1]:[E1205 13:01:37.386884139 ProcessGroupNCCL.cpp:2241] [PG ID 0 PG GUID 0(default_pg) Rank 1]  failure detected by watchdog at work sequence id: 3 PG status: last enqueued work: 3, last completed work: 2
+[rank3]:[E1205 13:01:37.386888342 ProcessGroupNCCL.cpp:2241] [PG ID 0 PG GUID 0(default_pg) Rank 3]  failure detected by watchdog at work sequence id: 3 PG status: last enqueued work: 3, last completed work: 2
+[rank4]:[E1205 13:01:37.386888058 ProcessGroupNCCL.cpp:2241] [PG ID 0 PG GUID 0(default_pg) Rank 4]  failure detected by watchdog at work sequence id: 3 PG status: last enqueued work: 3, last completed work: 2
+[rank2]:[E1205 13:01:37.388295313 ProcessGroupNCCL.cpp:730] Stack trace of the failed collective not found, potentially because FlightRecorder is disabled. You can enable it by setting TORCH_NCCL_TRACE_BUFFER_SIZE to a non-zero value.
+[rank1]:[E1205 13:01:37.388297453 ProcessGroupNCCL.cpp:730] Stack trace of the failed collective not found, potentially because FlightRecorder is disabled. You can enable it by setting TORCH_NCCL_TRACE_BUFFER_SIZE to a non-zero value.
+[rank4]:[E1205 13:01:37.388299105 ProcessGroupNCCL.cpp:730] Stack trace of the failed collective not found, potentially because FlightRecorder is disabled. You can enable it by setting TORCH_NCCL_TRACE_BUFFER_SIZE to a non-zero value.
+[rank7]:[E1205 13:01:37.388300215 ProcessGroupNCCL.cpp:730] Stack trace of the failed collective not found, potentially because FlightRecorder is disabled. You can enable it by setting TORCH_NCCL_TRACE_BUFFER_SIZE to a non-zero value.
+[rank3]:[E1205 13:01:37.388306927 ProcessGroupNCCL.cpp:730] Stack trace of the failed collective not found, potentially because FlightRecorder is disabled. You can enable it by setting TORCH_NCCL_TRACE_BUFFER_SIZE to a non-zero value.
+[rank5]:[E1205 13:01:37.388309365 ProcessGroupNCCL.cpp:730] Stack trace of the failed collective not found, potentially because FlightRecorder is disabled. You can enable it by setting TORCH_NCCL_TRACE_BUFFER_SIZE to a non-zero value.
+[rank6]:[E1205 13:01:37.388310198 ProcessGroupNCCL.cpp:730] Stack trace of the failed collective not found, potentially because FlightRecorder is disabled. You can enable it by setting TORCH_NCCL_TRACE_BUFFER_SIZE to a non-zero value.
+[rank2]:[E1205 13:01:37.390199350 ProcessGroupNCCL.cpp:2573] [PG ID 0 PG GUID 0(default_pg) Rank 2] First PG on this rank to signal dumping.
+[rank1]:[E1205 13:01:37.390202790 ProcessGroupNCCL.cpp:2573] [PG ID 0 PG GUID 0(default_pg) Rank 1] First PG on this rank to signal dumping.
+[rank4]:[E1205 13:01:37.390207737 ProcessGroupNCCL.cpp:2573] [PG ID 0 PG GUID 0(default_pg) Rank 4] First PG on this rank to signal dumping.
+[rank6]:[E1205 13:01:37.390212269 ProcessGroupNCCL.cpp:2573] [PG ID 0 PG GUID 0(default_pg) Rank 6] First PG on this rank to signal dumping.
+[rank3]:[E1205 13:01:37.390214881 ProcessGroupNCCL.cpp:2573] [PG ID 0 PG GUID 0(default_pg) Rank 3] First PG on this rank to signal dumping.
+[rank7]:[E1205 13:01:37.390220878 ProcessGroupNCCL.cpp:2573] [PG ID 0 PG GUID 0(default_pg) Rank 7] First PG on this rank to signal dumping.
+[rank5]:[E1205 13:01:37.390221300 ProcessGroupNCCL.cpp:2573] [PG ID 0 PG GUID 0(default_pg) Rank 5] First PG on this rank to signal dumping.
+[rank2]:[E1205 13:01:37.487986446 ProcessGroupNCCL.cpp:1858] [PG ID 0 PG GUID 0(default_pg) Rank 2] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 3, last completed NCCL work: 2.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank2]:[E1205 13:01:37.490110172 ProcessGroupNCCL.cpp:1575] [PG ID 0 PG GUID 0(default_pg) Rank 2] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1
+[rank1]:[E1205 13:01:37.547690426 ProcessGroupNCCL.cpp:1858] [PG ID 0 PG GUID 0(default_pg) Rank 1] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 3, last completed NCCL work: 2.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank1]:[E1205 13:01:37.547902279 ProcessGroupNCCL.cpp:1575] [PG ID 0 PG GUID 0(default_pg) Rank 1] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1
+[rank7]:[E1205 13:01:37.564844788 ProcessGroupNCCL.cpp:1858] [PG ID 0 PG GUID 0(default_pg) Rank 7] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 3, last completed NCCL work: 2.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank5]:[E1205 13:01:37.564908847 ProcessGroupNCCL.cpp:1858] [PG ID 0 PG GUID 0(default_pg) Rank 5] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 3, last completed NCCL work: 2.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank4]:[E1205 13:01:37.564909864 ProcessGroupNCCL.cpp:1858] [PG ID 0 PG GUID 0(default_pg) Rank 4] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 3, last completed NCCL work: 2.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank7]:[E1205 13:01:37.564989192 ProcessGroupNCCL.cpp:1575] [PG ID 0 PG GUID 0(default_pg) Rank 7] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1
+[rank5]:[E1205 13:01:37.565046185 ProcessGroupNCCL.cpp:1575] [PG ID 0 PG GUID 0(default_pg) Rank 5] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1
+[rank4]:[E1205 13:01:37.565215232 ProcessGroupNCCL.cpp:1575] [PG ID 0 PG GUID 0(default_pg) Rank 4] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1
+[rank3]:[E1205 13:01:38.248772181 ProcessGroupNCCL.cpp:1858] [PG ID 0 PG GUID 0(default_pg) Rank 3] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 3, last completed NCCL work: 2.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank6]:[E1205 13:01:38.248834466 ProcessGroupNCCL.cpp:1858] [PG ID 0 PG GUID 0(default_pg) Rank 6] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 3, last completed NCCL work: 2.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank3]:[E1205 13:01:38.248920198 ProcessGroupNCCL.cpp:1575] [PG ID 0 PG GUID 0(default_pg) Rank 3] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1
+[rank6]:[E1205 13:01:38.249044046 ProcessGroupNCCL.cpp:1575] [PG ID 0 PG GUID 0(default_pg) Rank 6] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1
+[rank1]:[E1205 13:02:37.390698575 ProcessGroupNCCL.cpp:744] [Rank 1] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank1]:[E1205 13:02:37.390725465 ProcessGroupNCCL.cpp:758] [Rank 1] To avoid data inconsistency, we are taking the entire process down.
+[rank2]:[E1205 13:02:37.390751726 ProcessGroupNCCL.cpp:744] [Rank 2] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank4]:[E1205 13:02:37.390758327 ProcessGroupNCCL.cpp:744] [Rank 4] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank6]:[E1205 13:02:37.390758756 ProcessGroupNCCL.cpp:744] [Rank 6] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank7]:[E1205 13:02:37.390761156 ProcessGroupNCCL.cpp:744] [Rank 7] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank5]:[E1205 13:02:37.390761780 ProcessGroupNCCL.cpp:744] [Rank 5] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank3]:[E1205 13:02:37.390834128 ProcessGroupNCCL.cpp:744] [Rank 3] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank2]:[E1205 13:02:37.390848914 ProcessGroupNCCL.cpp:758] [Rank 2] To avoid data inconsistency, we are taking the entire process down.
+[rank4]:[E1205 13:02:37.390853687 ProcessGroupNCCL.cpp:758] [Rank 4] To avoid data inconsistency, we are taking the entire process down.
+[rank6]:[E1205 13:02:37.390859056 ProcessGroupNCCL.cpp:758] [Rank 6] To avoid data inconsistency, we are taking the entire process down.
+[rank7]:[E1205 13:02:37.390864648 ProcessGroupNCCL.cpp:758] [Rank 7] To avoid data inconsistency, we are taking the entire process down.
+[rank5]:[E1205 13:02:37.390870601 ProcessGroupNCCL.cpp:758] [Rank 5] To avoid data inconsistency, we are taking the entire process down.
+[rank3]:[E1205 13:02:37.390876236 ProcessGroupNCCL.cpp:758] [Rank 3] To avoid data inconsistency, we are taking the entire process down.
+[rank2]:[E1205 13:02:37.463202061 ProcessGroupNCCL.cpp:2057] [PG ID 0 PG GUID 0(default_pg) Rank 2] Process group watchdog thread terminated with exception: [Rank 2] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800088 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x152cc5a3eb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x152cc69c55b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x152cc69ca1c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x152cc69cb40f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x152d7d5700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x152d80889c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x152d8090ec40 in /lib64/libc.so.6)
+
+[rank7]:[E1205 13:02:37.463204170 ProcessGroupNCCL.cpp:2057] [PG ID 0 PG GUID 0(default_pg) Rank 7] Process group watchdog thread terminated with exception: [Rank 7] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800072 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x146132727b80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x1461336ae5b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x1461336b31c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x1461336b440f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x1461ea2700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x1461ed489c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x1461ed50ec40 in /lib64/libc.so.6)
+
+[rank1]:[E1205 13:02:37.463207475 ProcessGroupNCCL.cpp:2057] [PG ID 0 PG GUID 0(default_pg) Rank 1] Process group watchdog thread terminated with exception: [Rank 1] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800086 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x150217e3eb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x150218dc55b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x150218dca1c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x150218dcb40f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x1502cf9700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x1502d2c89c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x1502d2d0ec40 in /lib64/libc.so.6)
+
+[rank6]:[E1205 13:02:37.463209839 ProcessGroupNCCL.cpp:2057] [PG ID 0 PG GUID 0(default_pg) Rank 6] Process group watchdog thread terminated with exception: [Rank 6] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800078 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x14997f839b80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x1499807c05b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x1499807c51c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x1499807c640f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x149a373700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x149a3a689c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x149a3a70ec40 in /lib64/libc.so.6)
+
+[rank4]:[E1205 13:02:37.463212495 ProcessGroupNCCL.cpp:2057] [PG ID 0 PG GUID 0(default_pg) Rank 4] Process group watchdog thread terminated with exception: [Rank 4] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800083 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x14fd3009eb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x14fd310255b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x14fd3102a1c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x14fd3102b40f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x14fde7b700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x14fdeae89c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x14fdeaf0ec40 in /lib64/libc.so.6)
+
+[rank3]:[E1205 13:02:37.463215616 ProcessGroupNCCL.cpp:2057] [PG ID 0 PG GUID 0(default_pg) Rank 3] Process group watchdog thread terminated with exception: [Rank 3] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800088 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x147a6b0beb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x147a6c0455b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x147a6c04a1c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x147a6c04b40f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x147b22b700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x147b25e89c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x147b25f0ec40 in /lib64/libc.so.6)
+
+[rank5]:[E1205 13:02:37.463224872 ProcessGroupNCCL.cpp:2057] [PG ID 0 PG GUID 0(default_pg) Rank 5] Process group watchdog thread terminated with exception: [Rank 5] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800086 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x15148d839b80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x15148e7c05b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x15148e7c51c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x15148e7c640f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x1515453700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x151548689c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x15154870ec40 in /lib64/libc.so.6)
+
+terminate called after throwing an instance of 'c10::DistBackendError'
+terminate called after throwing an instance of 'c10::DistBackendError'
+terminate called after throwing an instance of 'c10::DistBackendError'
+terminate called after throwing an instance of 'c10::DistBackendError'
+terminate called after throwing an instance of 'c10::DistBackendError'
+terminate called after throwing an instance of 'c10::DistBackendError'
+terminate called after throwing an instance of 'c10::DistBackendError'
+  what():  [PG ID 0 PG GUID 0(default_pg) Rank 7] Process group watchdog thread terminated with exception: [Rank 7] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800072 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x146132727b80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x1461336ae5b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x1461336b31c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x1461336b440f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x1461ea2700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x1461ed489c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x1461ed50ec40 in /lib64/libc.so.6)
+
+Exception raised from run at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2063 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x146132727b80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xe34731 (0x14613368a731 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0x9504a1 (0x1461331a64a1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: <unknown function> + 0xdf0e6 (0x1461ea2700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #4: <unknown function> + 0x89c02 (0x1461ed489c02 in /lib64/libc.so.6)
+frame #5: <unknown function> + 0x10ec40 (0x1461ed50ec40 in /lib64/libc.so.6)
+
+  what():  [PG ID 0 PG GUID 0(default_pg) Rank 1] Process group watchdog thread terminated with exception: [Rank 1] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800086 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x150217e3eb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x150218dc55b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x150218dca1c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x150218dcb40f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x1502cf9700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x1502d2c89c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x1502d2d0ec40 in /lib64/libc.so.6)
+
+Exception raised from run at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2063 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x150217e3eb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xe34731 (0x150218da1731 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0x9504a1 (0x1502188bd4a1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: <unknown function> + 0xdf0e6 (0x1502cf9700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #4: <unknown function> + 0x89c02 (0x1502d2c89c02 in /lib64/libc.so.6)
+frame #5: <unknown function> + 0x10ec40 (0x1502d2d0ec40 in /lib64/libc.so.6)
+  what():  
+[PG ID 0 PG GUID 0(default_pg) Rank 4] Process group watchdog thread terminated with exception: [Rank 4] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800083 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x14fd3009eb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x14fd310255b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x14fd3102a1c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x14fd3102b40f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x14fde7b700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x14fdeae89c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x14fdeaf0ec40 in /lib64/libc.so.6)
+
+Exception raised from run at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2063 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x14fd3009eb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xe34731 (0x14fd31001731 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0x9504a1 (0x14fd30b1d4a1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: <unknown function> + 0xdf0e6 (0x14fde7b700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #4: <unknown function> + 0x89c02 (0x14fdeae89c02 in /lib64/libc.so.6)
+frame #5: <unknown function> + 0x10ec40 (0x14fdeaf0ec40 in /lib64/libc.so.6)
+  what():    what():    what():  
+[PG ID 0 PG GUID 0(default_pg) Rank 3] Process group watchdog thread terminated with exception: [Rank 3] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800088 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x147a6b0beb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x147a6c0455b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x147a6c04a1c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x147a6c04b40f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x147b22b700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x147b25e89c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x147b25f0ec40 in /lib64/libc.so.6)
+
+Exception raised from run at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2063 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x147a6b0beb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xe34731 (0x147a6c021731 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0x9504a1 (0x147a6bb3d4a1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: <unknown function> + 0xdf0e6 (0x147b22b700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #4: <unknown function> + 0x89c02 (0x147b25e89c02 in /lib64/libc.so.6)
+frame #5: <unknown function> + 0x10ec40 (0x147b25f0ec40 in /lib64/libc.so.6)
+[PG ID 0 PG GUID 0(default_pg) Rank 5] Process group watchdog thread terminated with exception: [Rank 5] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800086 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x15148d839b80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x15148e7c05b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x15148e7c51c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x15148e7c640f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x1515453700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x151548689c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x15154870ec40 in /lib64/libc.so.6)
+
+Exception raised from run at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2063 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x15148d839b80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xe34731 (0x15148e79c731 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0x9504a1 (0x15148e2b84a1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: <unknown function> + 0xdf0e6 (0x1515453700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #4: <unknown function> + 0x89c02 (0x151548689c02 in /lib64/libc.so.6)
+frame #5: <unknown function> + 0x10ec40 (0x15154870ec40 in /lib64/libc.so.6)
+[PG ID 0 PG GUID 0(default_pg) Rank 2] Process group watchdog thread terminated with exception: [Rank 2] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800088 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x152cc5a3eb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x152cc69c55b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x152cc69ca1c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x152cc69cb40f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x152d7d5700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x152d80889c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x152d8090ec40 in /lib64/libc.so.6)
+
+Exception raised from run at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2063 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x152cc5a3eb80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xe34731 (0x152cc69a1731 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0x9504a1 (0x152cc64bd4a1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: <unknown function> + 0xdf0e6 (0x152d7d5700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #4: <unknown function> + 0x89c02 (0x152d80889c02 in /lib64/libc.so.6)
+frame #5: <unknown function> + 0x10ec40 (0x152d8090ec40 in /lib64/libc.so.6)
+
+
+
+  what():  [PG ID 0 PG GUID 0(default_pg) Rank 6] Process group watchdog thread terminated with exception: [Rank 6] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=3, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=1800000) ran for 1800078 milliseconds before timing out.
+Exception raised from checkTimeout at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:686 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x14997f839b80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x247 (0x1499807c05b7 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x1691 (0x1499807c51c1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0xdf (0x1499807c640f in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xdf0e6 (0x149a373700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #5: <unknown function> + 0x89c02 (0x149a3a689c02 in /lib64/libc.so.6)
+frame #6: <unknown function> + 0x10ec40 (0x149a3a70ec40 in /lib64/libc.so.6)
+
+Exception raised from run at /pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2063 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x14997f839b80 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xe34731 (0x14998079c731 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0x9504a1 (0x1499802b84a1 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: <unknown function> + 0xdf0e6 (0x149a373700e6 in /home/krish.107840/.conda/envs/hierfinmem/lib/python3.10/site-packages/numpy/_core/../../../../libstdc++.so.6)
+frame #4: <unknown function> + 0x89c02 (0x149a3a689c02 in /lib64/libc.so.6)
+frame #5: <unknown function> + 0x10ec40 (0x149a3a70ec40 in /lib64/libc.so.6)
+

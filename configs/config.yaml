@@ -1,0 +1,52 @@
+# API Keys (replace with your own)
+binance:
+  api_key: "PJ7Ya2LRwiwAprUyKfXyAiglH2HikgyVbTbXel6iB4X7Hm9XhYWzRIjHvvhrjKSr"
+  api_secret: "Zimys3ciBhD9XP53NI9vNqkA45wDhNgn49XBYYskjDH7RM0UUZJ0XoQKtjIsxcws"
+newsapi:
+  api_key: "9e63858e0d0d40eca484366bca986053"
+
+# Data
+data:
+  symbol: "BTCUSDT"
+  interval: "1m"
+  start_date: "2023-01-01"
+  end_date: "2024-12-01"
+  lookback_days: 30
+
+# Model Hyperparameters
+model:
+  hidden_dim: 256
+  num_heads: 8
+  num_layers: 6
+  cnn_kernels: [3, 5, 7, 11]
+  dropout: 0.1
+  learning_rate: 0.001
+  onchain_dim: 10          
+  technical_dim: 20        
+  sentiment_dim: 5
+  interaction_dim: 8
+  batch_size: 32
+  num_epochs: 100
+  offchain_dim: 8
+
+# Training
+training:
+  patience: 10
+  min_delta: 0.001
+  val_split: 0.15
+  
+
+# Reflective Learning
+reflective:
+  review_period_days: 7
+  similarity_threshold: 0.8
+  boost_factor: 1.2
+  decay_factor: 0.8
+  max_memory_size: 1000
+  decay_rate: 0.95
+
+# Backtesting
+backtest:
+  initial_capital: 10000
+  fee_rate: 0.001
+  slippage: 0.0005
